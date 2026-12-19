@@ -1,0 +1,6 @@
+{
+  "name": "SpareRadar",
+  "description": "Multilingual dual-mode industrial spare part radar for MIDC Nagpur with AI matching, marketplace lot browsing, WhatsApp share bridge, OTP delivery, and cluster metrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download SpareRadar APK — MIDC Nagpur</title>
+  <meta name="description" content="Download the standalone SpareRadar Android APK for MIDC Hingna, Butibori, and MIHAN spare part sourcing." />
+  <meta property="og:title" content="SpareRadar — Download Android APK" />
+  <meta property="og:description" content="Industrial spare part radar for MIDC Nagpur. Tap to download SpareRadar v1.0 APK." />
+  <meta property="og:image" content="./app-icon.png" />
+  <meta name="theme-color" content="#1E293B" />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-ink: #78350F;
+      --slate: #1E293B;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --muted: #64748B;
+      --canvas: #F8FAFC;
+      --card: #FFFFFF;
+      --line: #E2E8F0;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-ink: #065F46;
+      --whatsapp: #16A34A;
+      --telegram: #0284C7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(217, 119, 6, 0.12), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(30, 41, 59, 0.08), transparent 45%),
+        var(--canvas);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .cluster-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .lang-btn.active {
+      background: var(--slate);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.25);
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #243144;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 0;
+      background: var(--amber);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .download-btn:hover { background: var(--amber-dark); }
+    .download-btn:active { transform: translateY(1px); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .meta-box {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      color: var(--slate);
+    }
+
+    .share-btn.wa {
+      color: var(--whatsapp);
+      border-color: rgba(22, 163, 74, 0.35);
+    }
+
+    .share-btn.tg {
+      color: var(--telegram);
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+
+    .steps {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps h2 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+
+    .checksum {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      font-size: 11px;
+      line-height: 1.45;
+      word-break: break-all;
+    }
+
+    .checksum strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--slate);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div class="cluster-pill">
+        <span class="dot"></span>
+        <span>MIDC Hingna • Butibori • MIHAN</span>
+      </div>
+      <div class="lang-group" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="hi">हि</button>
+        <button class="lang-btn" type="button" data-lang="mr">मरा</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="hero">
+        <img class="app-icon" src="./app-icon.png" alt="SpareRadar app icon" />
+        <div>
+          <h1>SpareRadar</h1>
+          <p class="subtitle" id="subtitle">Industrial Spare Part Radar</p>
+          <span class="verified" id="verifiedBadge">Standalone Android APK</span>
+        </div>
+      </div>
+
+      <p class="desc" id="desc">
+        Find spare parts with AI photo &amp; voice matching, browse verified MIDC Nagpur lots, broadcast via WhatsApp, and track OTP-verified UPI delivery.
+      </p>
+
+      <a
+        class="download-btn"
+        href="./downloads/SpareRadar-v1.0.apk"
+        download="SpareRadar-v1.0.apk"
+        id="downloadBtn"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 21h14" />
+        </svg>
+        <span id="downloadLabel">Download APK (33.1 MB)</span>
+      </a>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label" id="lblVersion">Version</div>
+          <div class="meta-val">v1.0</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label" id="lblSize">Size</div>
+          <div class="meta-val">33.1 MB</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label" id="lblAndroid">Android</div>
+          <div class="meta-val">7.0+</div>
+        </div>
+      </div>
+
+      <div class="share-row">
+        <a class="share-btn wa" id="waShare" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="share-btn tg" id="tgShare" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <button class="share-btn" id="copyLinkBtn" type="button">Copy link</button>
+      </div>
+
+      <div class="steps">
+        <h2 id="stepsTitle">How to install</h2>
+        <ol>
+          <li id="step1">Tap <strong>Download APK</strong> above and wait for the file to finish downloading.</li>
+          <li id="step2">Open <span class="mono">SpareRadar-v1.0.apk</span>. If prompted, allow <strong>Install unknown apps</strong> once for your browser.</li>
+          <li id="step3">Tap <strong>Install</strong>, open SpareRadar, and sign in with Google to access the pre-loaded MIDC Nagpur cluster.</li>
+        </ol>
+      </div>
+
+      <div class="checksum">
+        <strong>SHA-256 (SpareRadar-v1.0.apk)</strong>
+        <span class="mono">4a6f12cb3f1263207f4f6f241d6248e8493748745bfd5055778c8107bd1b1eff</span>
+      </div>
+
+      <a
+        href="./"
+        style="display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:46px;border-radius:12px;border:1px solid #CBD5E1;background:#FFFFFF;color:#1E293B;text-decoration:none;font-size:14px;font-weight:700;"
+      >Open SpareRadar Web App →</a>
+    </section>
+
+    <div class="footer mono">com.aistudio.spareradar.ngpmx</div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
+  <script>
+    (function () {
+      var copy = {
+        en: {
+          subtitle: "Industrial Spare Part Radar",
+          verified: "Standalone Android APK",
+          desc: "Find spare parts with AI photo & voice matching, browse verified MIDC Nagpur lots, broadcast via WhatsApp, and track OTP-verified UPI delivery.",
+          download: "Download APK (33.1 MB)",
+          lblVersion: "Version",
+          lblSize: "Size",
+          lblAndroid: "Android",
+          copyBtn: "Copy link",
+          copied: "Download page link copied",
+          stepsTitle: "How to install",
+          step1: "Tap Download APK above and wait for the file to finish downloading.",
+          step2: "Open SpareRadar-v1.0.apk. If prompted, allow Install unknown apps once for your browser.",
+          step3: "Tap Install, open SpareRadar, and sign in with Google to access the pre-loaded MIDC Nagpur cluster.",
+          shareText: "Download SpareRadar v1.0 Android APK (MIDC Nagpur spare part radar): "
+        },
+        hi: {
+          subtitle: "इंडस्ट्रियल स्पेयर पार्ट रडार",
+          verified: "स्टैंडअलोन Android APK",
+          desc: "फोटो और वॉइस से AI पार्ट मैचिंग, सत्यापित MIDC नागपुर लॉट ब्राउज़ करें, WhatsApp ब्रॉडकास्ट भेजें और OTP-सत्यापित UPI डिलीवरी ट्रैक करें।",
+          download: "APK डाउनलोड करें (33.1 MB)",
+          lblVersion: "वर्ज़न",
+          lblSize: "साइज़",
+          lblAndroid: "Android",
+          copyBtn: "लिंक कॉपी",
+          copied: "डाउनलोड लिंक कॉपी हो गया",
+          stepsTitle: "इंस्टॉल कैसे करें",
+          step1: "ऊपर APK डाउनलोड करें पर टैप करें और फ़ाइल डाउनलोड होने दें।",
+          step2: "SpareRadar-v1.0.apk खोलें और पूछे जाने पर ब्राउज़र के लिए 'अज्ञात ऐप्स इंस्टॉल करें' की अनुमति दें।",
+          step3: "इंस्टॉल पर टैप करें, SpareRadar खोलें और Google से साइन इन करें।",
+          shareText: "SpareRadar v1.0 Android APK डाउनलोड करें (MIDC नागपुर स्पेयर पार्ट रडार): "
+        },
+        mr: {
+          subtitle: "इंडस्ट्रियल स्पेअर पार्ट रडार",
+          verified: "स्टँडअलोन Android APK",
+          desc: "फोटो आणि व्हॉइसने AI पार्ट मॅचिंग, प्रमाणित MIDC नागपूर लॉट पहा, WhatsApp ब्रॉडकास्ट पाठवा आणि OTP-सत्यापित UPI डिलिव्हरी ट्रॅक करा.",
+          download: "APK डाउनलोड करा (33.1 MB)",
+          lblVersion: "आवृत्ती",
+          lblSize: "आकार",
+          lblAndroid: "Android",
+          copyBtn: "लिंक कॉपी",
+          copied: "डाउनलोड लिंक कॉपी झाली",
+          stepsTitle: "इन्स्टॉल कसे करावे",
+          step1: "वरील APK डाउनलोड करा बटणावर टॅप करा आणि फाईल पूर्ण डाउनलोड होऊ द्या.",
+          step2: "SpareRadar-v1.0.apk उघडा आणि विचारल्यास ब्राउझरसाठी 'अज्ञात अॅप्स इन्स्टॉल करा' ला परवानगी द्या.",
+          step3: "इन्स्टॉलवर टॅप करा, SpareRadar उघडा आणि Google सह साइन इन करा.",
+          shareText: "SpareRadar v1.0 Android APK डाउनलोड करा (MIDC नागपूर स्पेअर पार्ट रडार): "
+        }
+      };
+
+      var currentLang = "en";
+      var toast = document.getElementById("toast");
+      var toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      function updateShareLinks(lang) {
+        var pageUrl = window.location.href;
+        var text = copy[lang].shareText + pageUrl;
+        document.getElementById("waShare").href =
+          "https://wa.me/?text=" + encodeURIComponent(text);
+        document.getElementById("tgShare").href =
+          "https://t.me/share/url?url=" + encodeURIComponent(pageUrl) +
+          "&text=" + encodeURIComponent(copy[lang].shareText);
+      }
+
+      function setLang(lang) {
+        if (!copy[lang]) return;
+        currentLang = lang;
+        var c = copy[lang];
+        document.documentElement.lang = lang;
+        document.getElementById("subtitle").textContent = c.subtitle;
+        document.getElementById("verifiedBadge").textContent = c.verified;
+        document.getElementById("desc").textContent = c.desc;
+        document.getElementById("downloadLabel").textContent = c.download;
+        document.getElementById("lblVersion").textContent = c.lblVersion;
+        document.getElementById("lblSize").textContent = c.lblSize;
+        document.getElementById("lblAndroid").textContent = c.lblAndroid;
+        document.getElementById("copyLinkBtn").textContent = c.copyBtn;
+        document.getElementById("stepsTitle").textContent = c.stepsTitle;
+        document.getElementById("step1").textContent = c.step1;
+        document.getElementById("step2").textContent = c.step2;
+        document.getElementById("step3").textContent = c.step3;
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+        updateShareLinks(lang);
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang"));
+        });
+      });
+
+      document.getElementById("copyLinkBtn").addEventListener("click", function () {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showToast(copy[currentLang].copied);
+          }).catch(function () {
+            showToast(url);
+          });
+        } else {
+          showToast(url);
+        }
+      });
+
+      updateShareLinks("en");
+    })();
+  </script>
+</body>
+</html>

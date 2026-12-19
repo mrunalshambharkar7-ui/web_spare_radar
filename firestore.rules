@@ -1,0 +1,333 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string);
+    }
+
+    function isValidPastOrNowTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserMeta(data, userId) {
+      return data.userId == userId &&
+             data.seeded is bool &&
+             data.preferredLang in ['en', 'hi', 'mr'] &&
+             isValidStr(data.defaultZone, 1, 60) &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    function isValidMember(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.name, 2, 120) &&
+             data.memberType in ['factory', 'dealer', 'repair_shop'] &&
+             isValidStr(data.zone, 1, 60) &&
+             data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 200 &&
+             isValidStr(data.gstin, 5, 25) &&
+             data.gstVerified is bool &&
+             data.visitVerified is bool &&
+             data.reliabilityScore is number && data.reliabilityScore >= 0 && data.reliabilityScore <= 5 &&
+             data.medianResponseMinutes is int && data.medianResponseMinutes >= 1 && data.medianResponseMinutes <= 1440 &&
+             data.completedExchanges is int && data.completedExchanges >= 0 && data.completedExchanges <= 100000 &&
+             data.dealerTier in ['standard', 'pro', 'none'] &&
+             data.buyCount is int && data.buyCount >= 0 && data.buyCount <= 100000 &&
+             data.sellCount is int && data.sellCount >= 0 && data.sellCount <= 100000 &&
+             isValidStringList(data.likelihoodCategories, 20) &&
+             (!('phoneMask' in data) || isValidStr(data.phoneMask, 0, 30)) &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    function isValidLot(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.partName, 2, 140) &&
+             isValidStr(data.category, 1, 40) &&
+             isValidStr(data.brand, 1, 80) &&
+             isValidStr(data.modelNumber, 0, 80) &&
+             isValidStr(data.sizeSpec, 0, 80) &&
+             isValidStringList(data.equivalents, 15) &&
+             data.condition in ['new', 'used', 'refurbished'] &&
+             data.quantity is int && data.quantity >= 0 && data.quantity <= 100000 &&
+             data.priceInr is int && data.priceInr >= 0 && data.priceInr <= 50000000 &&
+             data.dealerBaselineInr is int && data.dealerBaselineInr >= 0 && data.dealerBaselineInr <= 50000000 &&
+             isValidStr(data.priceRuleLabel, 0, 120) &&
+             isValidStr(data.sellerId, 1, 128) &&
+             isValidStr(data.sellerName, 1, 120) &&
+             data.sellerType in ['factory', 'dealer', 'repair_shop'] &&
+             data.sellerRating is number && data.sellerRating >= 0 && data.sellerRating <= 5 &&
+             data.sellerGstVerified is bool &&
+             isValidStr(data.zone, 1, 60) &&
+             data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 200 &&
+             data.deliveryEtaMinutes is int && data.deliveryEtaMinutes >= 5 && data.deliveryEtaMinutes <= 2880 &&
+             isValidStr(data.returnPolicy, 0, 200) &&
+             data.visibility in ['public', 'anonymous'] &&
+             isValidStr(data.anonymousLabel, 0, 120) &&
+             data.source in ['ai_photo', 'shelf_scan', 'csv_import', 'reply_convert', 'manual'] &&
+             (!('aiConfidence' in data) || isValidStr(data.aiConfidence, 0, 30)) &&
+             isValidStr(data.imageKey, 0, 60) &&
+             data.lastCheckedEpochMs is int && data.lastCheckedEpochMs >= 0 &&
+             data.active is bool &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    function isValidRequest(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.originalNote, 1, 1000) &&
+             data.inputLang in ['en', 'hi', 'mr'] &&
+             data.urgency in ['line_down', 'today', 'this_week'] &&
+             isValidStr(data.zone, 1, 60) &&
+             data.hourlyDowntimeCostInr is int && data.hourlyDowntimeCostInr >= 0 && data.hourlyDowntimeCostInr <= 10000000 &&
+             data.normalProcurementHours is int && data.normalProcurementHours >= 1 && data.normalProcurementHours <= 720 &&
+             data.anonymousMode is bool &&
+             isValidStr(data.partType, 1, 120) &&
+             isValidStr(data.brand, 0, 80) &&
+             isValidStr(data.modelNumber, 0, 80) &&
+             isValidStr(data.sizeSpec, 0, 80) &&
+             isValidStr(data.category, 1, 40) &&
+             isValidStringList(data.equivalents, 15) &&
+             isValidStr(data.searchSummary, 0, 400) &&
+             isValidStringList(data.recommendedLotIds, 10) &&
+             isValidStringList(data.broadcastRecipientIds, 30) &&
+             data.status in ['open', 'matched', 'closed'] &&
+             data.matchedMinutes is int && data.matchedMinutes >= 0 && data.matchedMinutes <= 10080 &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    function isValidReply(data, userId) {
+      return data.userId == userId &&
+             isValidId(data.requestId) &&
+             isValidId(data.memberId) &&
+             isValidStr(data.memberName, 1, 120) &&
+             data.memberType in ['factory', 'dealer', 'repair_shop'] &&
+             isValidStr(data.zone, 1, 60) &&
+             data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 200 &&
+             data.reliabilityScore is number && data.reliabilityScore >= 0 && data.reliabilityScore <= 5 &&
+             data.replyStatus in ['pending', 'have_it', 'can_get', 'no'] &&
+             data.etaHours is int && data.etaHours >= 0 && data.etaHours <= 168 &&
+             data.quotedPriceInr is int && data.quotedPriceInr >= 0 && data.quotedPriceInr <= 50000000 &&
+             data.responseMinutes is int && data.responseMinutes >= 0 && data.responseMinutes <= 1440 &&
+             isValidStr(data.note, 0, 300) &&
+             (!('convertedLotId' in data) || isValidStr(data.convertedLotId, 0, 128)) &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    function isValidOrder(data, userId) {
+      return data.userId == userId &&
+             data.sourceMode in ['mode1_ai', 'mode2_browse'] &&
+             (!('requestId' in data) || isValidStr(data.requestId, 0, 128)) &&
+             (!('lotId' in data) || isValidStr(data.lotId, 0, 128)) &&
+             isValidStr(data.partTitle, 2, 160) &&
+             isValidStr(data.category, 1, 40) &&
+             isValidStr(data.brandModel, 0, 120) &&
+             data.quantity is int && data.quantity >= 1 && data.quantity <= 100000 &&
+             isValidStr(data.sellerId, 1, 128) &&
+             isValidStr(data.sellerDisplayName, 1, 140) &&
+             isValidStr(data.zone, 1, 60) &&
+             data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 200 &&
+             data.anonymous is bool &&
+             data.photoConfirmed is bool &&
+             data.partPriceInr is int && data.partPriceInr >= 0 && data.partPriceInr <= 50000000 &&
+             data.discountInr is int && data.discountInr >= 0 && data.discountInr <= 50000000 &&
+             data.riderFeeInr is int && data.riderFeeInr >= 0 && data.riderFeeInr <= 100000 &&
+             data.platformFeeInr is int && data.platformFeeInr >= 0 && data.platformFeeInr <= 1000000 &&
+             data.totalInr is int && data.totalInr >= 0 && data.totalInr <= 60000000 &&
+             isValidStr(data.riderName, 1, 100) &&
+             isValidStr(data.riderVehicle, 1, 80) &&
+             isValidStr(data.riderPhone, 1, 30) &&
+             isValidStr(data.pickupOtp, 4, 8) &&
+             isValidStr(data.deliveryOtp, 4, 8) &&
+             data.upiStatus in ['pending', 'held', 'released'] &&
+             data.returnWindowHours is int && data.returnWindowHours >= 0 && data.returnWindowHours <= 720 &&
+             data.status in ['reserved', 'photo_confirmed', 'dispatched', 'delivered', 'closed'] &&
+             data.buyerRating is int && data.buyerRating >= 0 && data.buyerRating <= 5 &&
+             data.sellerRating is int && data.sellerRating >= 0 && data.sellerRating <= 5 &&
+             data.downtimeHoursAvoided is number && data.downtimeHoursAvoided >= 0 && data.downtimeHoursAvoided <= 1000 &&
+             data.moneySavedInr is int && data.moneySavedInr >= 0 && data.moneySavedInr <= 100000000 &&
+             data.matchMinutes is int && data.matchMinutes >= 0 && data.matchMinutes <= 10080 &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    function isValidWatchAlert(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.query, 1, 120) &&
+             isValidStr(data.category, 1, 40) &&
+             isValidStr(data.zone, 1, 60) &&
+             data.maxPriceInr is int && data.maxPriceInr >= 0 && data.maxPriceInr <= 50000000 &&
+             data.active is bool &&
+             isValidStringList(data.matchedLotIds, 50) &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    function isValidRankingWeights(data, userId) {
+      return data.userId == userId &&
+             data.speedWeight is number && data.speedWeight >= 0 && data.speedWeight <= 10 &&
+             data.distanceWeight is number && data.distanceWeight >= 0 && data.distanceWeight <= 10 &&
+             data.priceWeight is number && data.priceWeight >= 0 && data.priceWeight <= 10 &&
+             data.reliabilityWeight is number && data.reliabilityWeight >= 0 && data.reliabilityWeight <= 10 &&
+             data.fitWeight is number && data.fitWeight >= 0 && data.fitWeight <= 10 &&
+             data.updateCount is int && data.updateCount >= 0 && data.updateCount <= 100000 &&
+             isValidStr(data.lastReason, 0, 240) &&
+             isValidPastOrNowTimestamp(data.createdAt) &&
+             isValidPastOrNowTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      match /profile/{docId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(docId);
+        allow create: if isOwner(userId) && isValidId(docId) &&
+                         incoming().keys().hasAll(['userId', 'seeded', 'preferredLang', 'defaultZone', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'seeded', 'preferredLang', 'defaultZone', 'createdAt', 'updatedAt']) &&
+                         isValidUserMeta(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(docId) &&
+                         isValidUserMeta(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['seeded', 'preferredLang', 'defaultZone', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /members/{memberId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(memberId);
+        allow create: if isOwner(userId) && isValidId(memberId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'memberType', 'zone', 'distanceKm', 'gstin', 'gstVerified', 'visitVerified', 'reliabilityScore', 'medianResponseMinutes', 'completedExchanges', 'dealerTier', 'buyCount', 'sellCount', 'likelihoodCategories', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'memberType', 'zone', 'distanceKm', 'gstin', 'gstVerified', 'visitVerified', 'reliabilityScore', 'medianResponseMinutes', 'completedExchanges', 'dealerTier', 'buyCount', 'sellCount', 'likelihoodCategories', 'phoneMask', 'createdAt', 'updatedAt']) &&
+                         isValidMember(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(memberId) &&
+                         isValidMember(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['reliabilityScore', 'medianResponseMinutes', 'completedExchanges', 'buyCount', 'sellCount', 'likelihoodCategories', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(memberId);
+      }
+
+      match /lots/{lotId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(lotId);
+        allow create: if isOwner(userId) && isValidId(lotId) &&
+                         incoming().keys().hasAll(['userId', 'partName', 'category', 'brand', 'modelNumber', 'sizeSpec', 'equivalents', 'condition', 'quantity', 'priceInr', 'dealerBaselineInr', 'priceRuleLabel', 'sellerId', 'sellerName', 'sellerType', 'sellerRating', 'sellerGstVerified', 'zone', 'distanceKm', 'deliveryEtaMinutes', 'returnPolicy', 'visibility', 'anonymousLabel', 'source', 'imageKey', 'lastCheckedEpochMs', 'active', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'partName', 'category', 'brand', 'modelNumber', 'sizeSpec', 'equivalents', 'condition', 'quantity', 'priceInr', 'dealerBaselineInr', 'priceRuleLabel', 'sellerId', 'sellerName', 'sellerType', 'sellerRating', 'sellerGstVerified', 'zone', 'distanceKm', 'deliveryEtaMinutes', 'returnPolicy', 'visibility', 'anonymousLabel', 'source', 'aiConfidence', 'imageKey', 'lastCheckedEpochMs', 'active', 'createdAt', 'updatedAt']) &&
+                         isValidLot(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(lotId) &&
+                         isValidLot(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['partName', 'category', 'brand', 'modelNumber', 'sizeSpec', 'equivalents', 'condition', 'quantity', 'priceInr', 'priceRuleLabel', 'visibility', 'anonymousLabel', 'lastCheckedEpochMs', 'active', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(lotId);
+      }
+
+      match /requests/{requestId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(requestId);
+        allow create: if isOwner(userId) && isValidId(requestId) &&
+                         incoming().keys().hasAll(['userId', 'originalNote', 'inputLang', 'urgency', 'zone', 'hourlyDowntimeCostInr', 'normalProcurementHours', 'anonymousMode', 'partType', 'brand', 'modelNumber', 'sizeSpec', 'category', 'equivalents', 'searchSummary', 'recommendedLotIds', 'broadcastRecipientIds', 'status', 'matchedMinutes', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'originalNote', 'inputLang', 'urgency', 'zone', 'hourlyDowntimeCostInr', 'normalProcurementHours', 'anonymousMode', 'partType', 'brand', 'modelNumber', 'sizeSpec', 'category', 'equivalents', 'searchSummary', 'recommendedLotIds', 'broadcastRecipientIds', 'status', 'matchedMinutes', 'createdAt', 'updatedAt']) &&
+                         isValidRequest(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(requestId) &&
+                         isValidRequest(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'matchedMinutes', 'recommendedLotIds', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(requestId);
+      }
+
+      match /replies/{replyId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(replyId);
+        allow create: if isOwner(userId) && isValidId(replyId) &&
+                         incoming().keys().hasAll(['userId', 'requestId', 'memberId', 'memberName', 'memberType', 'zone', 'distanceKm', 'reliabilityScore', 'replyStatus', 'etaHours', 'quotedPriceInr', 'responseMinutes', 'note', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'requestId', 'memberId', 'memberName', 'memberType', 'zone', 'distanceKm', 'reliabilityScore', 'replyStatus', 'etaHours', 'quotedPriceInr', 'responseMinutes', 'note', 'convertedLotId', 'createdAt', 'updatedAt']) &&
+                         isValidReply(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(replyId) &&
+                         isValidReply(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['replyStatus', 'etaHours', 'quotedPriceInr', 'responseMinutes', 'note', 'convertedLotId', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(replyId);
+      }
+
+      match /orders/{orderId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(orderId);
+        allow create: if isOwner(userId) && isValidId(orderId) &&
+                         incoming().keys().hasAll(['userId', 'sourceMode', 'partTitle', 'category', 'brandModel', 'quantity', 'sellerId', 'sellerDisplayName', 'zone', 'distanceKm', 'anonymous', 'photoConfirmed', 'partPriceInr', 'discountInr', 'riderFeeInr', 'platformFeeInr', 'totalInr', 'riderName', 'riderVehicle', 'riderPhone', 'pickupOtp', 'deliveryOtp', 'upiStatus', 'returnWindowHours', 'status', 'buyerRating', 'sellerRating', 'downtimeHoursAvoided', 'moneySavedInr', 'matchMinutes', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'sourceMode', 'requestId', 'lotId', 'partTitle', 'category', 'brandModel', 'quantity', 'sellerId', 'sellerDisplayName', 'zone', 'distanceKm', 'anonymous', 'photoConfirmed', 'partPriceInr', 'discountInr', 'riderFeeInr', 'platformFeeInr', 'totalInr', 'riderName', 'riderVehicle', 'riderPhone', 'pickupOtp', 'deliveryOtp', 'upiStatus', 'returnWindowHours', 'status', 'buyerRating', 'sellerRating', 'downtimeHoursAvoided', 'moneySavedInr', 'matchMinutes', 'createdAt', 'updatedAt']) &&
+                         isValidOrder(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(orderId) &&
+                         existing().status != 'closed' &&
+                         isValidOrder(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['photoConfirmed', 'upiStatus', 'status', 'buyerRating', 'sellerRating', 'downtimeHoursAvoided', 'moneySavedInr', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(orderId);
+      }
+
+      match /watchAlerts/{alertId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(alertId);
+        allow create: if isOwner(userId) && isValidId(alertId) &&
+                         incoming().keys().hasAll(['userId', 'query', 'category', 'zone', 'maxPriceInr', 'active', 'matchedLotIds', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'query', 'category', 'zone', 'maxPriceInr', 'active', 'matchedLotIds', 'createdAt', 'updatedAt']) &&
+                         isValidWatchAlert(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(alertId) &&
+                         isValidWatchAlert(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['active', 'matchedLotIds', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(alertId);
+      }
+
+      match /rankingWeights/{docId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(docId);
+        allow create: if isOwner(userId) && isValidId(docId) &&
+                         incoming().keys().hasAll(['userId', 'speedWeight', 'distanceWeight', 'priceWeight', 'reliabilityWeight', 'fitWeight', 'updateCount', 'lastReason', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'speedWeight', 'distanceWeight', 'priceWeight', 'reliabilityWeight', 'fitWeight', 'updateCount', 'lastReason', 'createdAt', 'updatedAt']) &&
+                         isValidRankingWeights(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(docId) &&
+                         isValidRankingWeights(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['speedWeight', 'distanceWeight', 'priceWeight', 'reliabilityWeight', 'fitWeight', 'updateCount', 'lastReason', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpareRadar Web — MIDC Nagpur Spare Part Radar</title>
+  <meta name="description" content="Dual-mode industrial spare part radar for MIDC Hingna, Butibori, and MIHAN. Find spares, browse surplus lots, list stock, and track OTP-verified delivery." />
+  <meta name="theme-color" content="#1E293B" />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-row">
+        <img class="brand-icon" src="./app-icon.png" alt="SpareRadar logo" />
+        <div class="brand-text">
+          <div class="brand-title">SpareRadar</div>
+          <div class="brand-sub" id="sidebarSubtitle">MIDC Hingna • Butibori • MIHAN</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav"></nav>
+
+      <div class="sidebar-footer">
+        <a class="apk-side-btn" href="./download" id="sideApkLink">
+          <span class="apk-dot"></span>
+          <span id="sideApkLabel">Download Android APK</span>
+        </a>
+        <div class="storage-note" id="sideLocalNote">Works offline &amp; saves in browser</div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <img class="brand-icon-sm" src="./app-icon.png" alt="SpareRadar logo" />
+          <div class="min-w-0">
+            <div class="topbar-title" id="topbarTitle">SpareRadar</div>
+            <div class="topbar-sub" id="topbarSub">MIDC Hingna • Butibori • MIHAN</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="icon-chip" href="./download" title="Download Android APK" aria-label="Download Android APK" id="topApkBtn">APK</a>
+          <div class="lang-pills" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi">हि</button>
+            <button type="button" class="lang-btn" data-lang="mr">मरा</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="appRoot"></main>
+
+      <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation"></nav>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modalSheet"></div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
